@@ -50,3 +50,11 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+# Cartelle di compilazione (CMake, Visual Studio, CLion)
+build*/
+cmake-build-*/
+out/
+.vs/
+.idea/
+*.user

@@ -1,0 +1,36 @@
+Citta' di diametro 25000 con 0 edifici
+Citta' di diametro 100 con 0 edifici
+Citta' di diametro 100 con 1 edifici
+Citta' di diametro 100 con 2 edifici
+Dimensioni incompatibili: edificio non inserito
+Dimensioni incompatibili: edificio non inserito
+Inserire tre numeri separati da virgole
+Citta' di diametro 100 con 3 edifici
+Edificio      1:      Posizione:     10     Base:      20     Altezza:      50
+Edificio      2:      Posizione:     40     Base:      10     Altezza:      30
+Edificio      3:      Posizione:     60     Base:       5     Altezza:      80
+Citta' di diametro 100 con 2 edifici
+Edificio non presente
+La skyline non e' ancora stata calcolata
+La skyline non e' ancora stata calcolata
+Skyline calcolata
+La Skyline e' lunga: 360  unita'
+0,0<TAB>10,0<TAB>10,50<TAB>30,50<TAB>30,0<TAB>60,0<TAB>60,80<TAB>65,80<TAB>65,0<TAB>100,0
+Disegno nella finestra grafica
+Disegno nella finestra grafica
+Disegno nella finestra grafica
+Citta' di diametro 100 con 3 edifici
+Attenzione: la citta' e' cambiata dopo l'ultimo calcolo della skyline
+La Skyline e' lunga: 360  unita'
+Sto creando la citta'
+Citta' di diametro 500 con 40 edifici
+Skyline calcolata
+La Skyline e' lunga:
+Disegno nella finestra grafica
+Iterazione n 1
+Iterazione n 3
+Rapporto finale
+La lunghezza media delle Skyline e'
+Citta' di diametro 2000 con 300 edifici
+Valore non valido: inserire un numero tra 0 e 9
+Valore non valido: inserire un numero tra 0 e 9

@@ -1,0 +1,3 @@
+Citta' di diametro 300 con 20 edifici
+Skyline calcolata
+Vuoi vedere anche la citta' sotto la skyline
