@@ -1,59 +1,61 @@
 # Skyline
 
-Progetto del Laboratorio di Algoritmi e Strutture Dati (docenti M. Goldwurm e S. Aguzzoli, appello del 5 settembre 2003).
+**English** | [Italiano](README.it.md)
 
-Il programma costruisce una città fatta di edifici rettangolari, ne calcola la **skyline** (il profilo che gli edifici disegnano contro il cielo) e la mostra come elenco di punti oppure in grafica.
+Project for the Algorithms and Data Structures Laboratory course (teachers M. Goldwurm and S. Aguzzoli, exam session of 5 September 2003).
 
-È scritto in C, nello stile dei programmi Turbo C dell'epoca: menu testuale sulla console e disegno su uno schermo VGA 640x480 a 16 colori. Gira su **Windows 10 e Windows 11** senza librerie esterne.
+The program builds a city made of rectangular buildings, computes its **skyline** (the outline the buildings draw against the sky) and shows it as a list of points or as a drawing.
 
-![La skyline di una città casuale, disegnata dal programma](docs/skyline.png)
+It is written in C, in the style of the Turbo C programs of that time: a text menu on the console and drawing on a 640x480 VGA screen with 16 colours. It runs on **Windows 10 and Windows 11** with no external libraries. The menu and the messages of the program are in Italian.
 
-*La skyline di una città generata con "Citta Random": diametro 620, 45 edifici alti al massimo 400 e larghi al massimo 60. Il profilo è lungo 4646 unità.*
+![The skyline of a random city, drawn by the program](docs/skyline.png)
 
-## Cosa fa
+*The skyline of a city generated with "Citta Random": diameter 620, 45 buildings at most 400 high and at most 60 wide. The outline is 4646 units long.*
 
-La città è un segmento di terreno lungo `n` unità (il *diametro*, al massimo 25000). Ogni edificio è descritto da tre numeri interi:
+## What it does
 
-| Dato | Significato | Valori ammessi |
+The city is a strip of ground `n` units long (the *diameter*, at most 25000). Each building is described by three integers:
+
+| Value | Meaning | Allowed values |
 |---|---|---|
-| posizione | ascissa del lato sinistro | da 0 in su |
-| base | larghezza | almeno 1, con posizione + base ≤ diametro |
-| altezza | altezza | da 1 a 30000 |
+| position | abscissa of the left side | 0 or more |
+| base | width | at least 1, with position + base ≤ diameter |
+| height | height | 1 to 30000 |
 
-> Questa è una versione semplificata della [traccia originale](#traccia-originale-del-progetto), che descrive una città in tre dimensioni con isolati, volumi e strade. Qui gli edifici stanno tutti su una linea e il programma calcola un solo profilo.
+> This is a simplified version of the [original assignment](#original-project-assignment), which describes a city in three dimensions with blocks, volumes and streets. Here the buildings all stand on one line and the program computes a single outline.
 
-Il menu offre queste operazioni:
+The menu offers these operations:
 
-| Opzione | Cosa fa |
+| Option | What it does |
 |---|---|
-| 1. Costruisci Citta | Crea una città vuota del diametro indicato, eliminando quella precedente |
-| 2. Visualizza Citta | Mostra gli edifici come **e**lenco o in **g**rafica |
-| 3. Inserisci Edificio | Aggiunge un edificio: `posizione,base,altezza` (per esempio `10,20,50`) |
-| 4. Elimina Edificio | Elimina l'edificio con quei tre valori |
-| 5. Citta Random | Crea una città con edifici casuali, dati numero, altezza massima e base massima |
-| 6. Calcola skyline | Calcola la skyline della città attuale |
-| 7. Visualizza Skyline | Mostra la skyline per **p**unti o in **g**rafica, volendo con la città sotto |
-| 8. Lunghezza Skyline | Stampa la lunghezza totale del profilo |
-| 9. Esperimento | Ripete più volte "città casuale + skyline" e riporta tempi e lunghezza media |
-| 0. Per finire | Esce |
+| 1. Costruisci Citta | Creates an empty city of the given diameter, discarding the previous one |
+| 2. Visualizza Citta | Shows the buildings as a list (**e**, "elenco") or as a drawing (**g**, "grafica") |
+| 3. Inserisci Edificio | Adds a building: `position,base,height` (for example `10,20,50`) |
+| 4. Elimina Edificio | Removes the building with those three values |
+| 5. Citta Random | Creates a city with random buildings, given their number, maximum height and maximum base |
+| 6. Calcola skyline | Computes the skyline of the current city |
+| 7. Visualizza Skyline | Shows the skyline as points (**p**) or as a drawing (**g**), optionally with the city underneath |
+| 8. Lunghezza Skyline | Prints the total length of the outline |
+| 9. Esperimento | Repeats "random city + skyline" several times and reports times and average length |
+| 0. Per finire | Exits |
 
-La skyline non si aggiorna da sola: dopo aver cambiato la città va ricalcolata con l'opzione 6. Se è rimasta indietro, le opzioni 7 e 8 lo segnalano.
+The skyline does not update by itself: after the city has changed it must be computed again with option 6. If it is out of date, options 7 and 8 say so.
 
-Nelle scelte a tasto singolo (`e`/`g`, `p`/`g`, `s`/`n`) non serve premere Invio; `Esc` annulla.
+In the single-key choices (`e`/`g`, `p`/`g`, `s`/`n` for yes/no) there is no need to press Enter; `Esc` cancels.
 
-### Esempio
+### Example
 
-Con una città di diametro 100 e gli edifici `10,20,50` e `60,5,80`, la skyline per punti è:
+With a city of diameter 100 and the buildings `10,20,50` and `60,5,80`, the skyline as points is:
 
 ```
 0,0   10,0   10,50   30,50   30,0   60,0   60,80   65,80   65,0   100,0
 ```
 
-e la sua lunghezza è 360 unità.
+and its length is 360 units.
 
-## Compilare ed eseguire
+## Build and run
 
-Servono Windows 10 o 11, [CMake](https://cmake.org/) 3.16 o successivo e un compilatore C. Il progetto è stato compilato e provato con Visual Studio 2022; il codice usa solo C standard e API Win32, quindi dovrebbe compilare anche con MinGW-w64, ma con MinGW non è stato provato.
+You need Windows 10 or 11, [CMake](https://cmake.org/) 3.16 or later and a C compiler. The project was compiled and tested with Visual Studio 2022; the code uses only standard C (C99 in `CMakeLists.txt`) and Win32 APIs. On 29 December 2026 it was also compiled, in Debug, with Visual Studio 2026 (MSVC 14.52) and with MinGW-w64 (gcc 15.2, `cmake -G "MinGW Makefiles"`): no compiler warnings and five tests passed out of five with both. With MinGW the executable is `build\skyline.exe`, and the memory checks of the tests that rely on the Debug library of Visual C++ are not active.
 
 ```
 cmake -S . -B build
@@ -61,38 +63,41 @@ cmake --build build --config Release
 build\Release\skyline.exe
 ```
 
-Con Visual Studio si può anche aprire direttamente la cartella del progetto (*File > Apri > Cartella*): riconosce `CMakeLists.txt` da solo.
+With Visual Studio you can also open the project folder directly (*File > Open > Folder*): it recognises `CMakeLists.txt` by itself.
 
-## Com'è fatto il codice
+## How the code is organized
 
-| File | Contenuto |
+| File | Content |
 |---|---|
-| `src/skyline.c`, `skyline.h` | La logica: lista ordinata degli edifici, calcolo della skyline e della lunghezza. Non fa input/output |
-| `src/tcgraph.c`, `tcgraph.h` | La grafica in stile Turbo C, realizzata sulle API di Windows |
-| `src/vista.c`, `vista.h` | Il disegno di terreno, edifici e skyline |
-| `src/main.c` | Il menu e la lettura dei dati da tastiera |
-| `tests/` | I test automatici |
+| `src/skyline.c`, `skyline.h` | The logic: sorted list of buildings, computation of the skyline and of its length. No input/output |
+| `src/tcgraph.c`, `tcgraph.h` | The Turbo C style graphics, built on the Windows APIs |
+| `src/vista.c`, `vista.h` | The drawing of ground, buildings and skyline |
+| `src/main.c` | The menu and the reading of data from the keyboard |
+| `tests/` | The automated tests |
+| `CMakeLists.txt` | Build: three static libraries (`skyline_logica`, `tcgraph`, `skyline_vista`), the `skyline` program, two test programs and the five tests |
+| `docs/` | The three images of this page |
+| `LICENSE` | GNU General Public License, version 3 |
 
-### Come si calcola la skyline
+### How the skyline is computed
 
-1. Gli edifici stanno in una lista concatenata, ordinata per posizione.
-2. `InserisciCoordinate` riempie un array `a[0..n]`: per ogni ascissa, l'altezza dell'edificio più alto che la copre.
-3. `CalcolaSkyline` scorre l'array una volta sola e aggiunge due nodi alla skyline ogni volta che l'altezza sale o scende. La skyline è una lista di punti `(x, y)` che parte da `(0, 0)` e arriva a `(n, 0)`.
-4. `LunghezzaSkyline` somma i tratti orizzontali e verticali tra un punto e il successivo.
+1. The buildings are kept in a linked list, sorted by position.
+2. `InserisciCoordinate` fills an array `a[0..n]`: for each abscissa, the height of the tallest building that covers it.
+3. `CalcolaSkyline` goes through the array only once and adds two nodes to the skyline every time the height goes up or down. The skyline is a list of points `(x, y)` that starts at `(0, 0)` and ends at `(n, 0)`.
+4. `LunghezzaSkyline` adds up the horizontal and vertical stretches between each point and the next.
 
-Poiché le altezze sono campionate sulle ascisse intere, due edifici che finiscono e cominciano su ascisse consecutive (per esempio uno fino a 5 e uno da 6) risultano attaccati.
+Since the heights are sampled on the integer abscissas, two buildings that end and begin on consecutive abscissas (for example one up to 5 and one from 6) come out joined.
 
-## La grafica in stile Turbo C
+## The Turbo C style graphics
 
-La versione precedente usava la libreria WinBGIm, una copia della grafica Borland per Windows: una quarantina di file estranei al progetto, tra sorgenti della libreria e file di una vecchia versione di Visual Studio. È stata tolta. Al suo posto c'è `tcgraph`, un solo file sorgente che parla direttamente con Windows (Win32 e GDI) e non ha bisogno di driver o DLL accanto all'eseguibile.
+The previous version used the WinBGIm library, a copy of the Borland graphics for Windows: about forty files foreign to the project, between library sources and files of an old version of Visual Studio. It has been removed. In its place there is `tcgraph`, a single source file that talks directly to Windows (Win32 and GDI) and needs no driver or DLL next to the executable.
 
-Il codice che disegna è rimasto quello di un programma Turbo C:
+The code that draws is still that of a Turbo C program:
 
 ```c
 int gdriver = DETECT, gmode;
 
 initgraph(&gdriver, &gmode, "");
-if (graphresult() != grOk) { /* errore */ }
+if (graphresult() != grOk) { /* error */ }
 
 setcolor(YELLOW);
 line(0, 479, 100, 479);
@@ -102,57 +107,57 @@ getch();
 closegraph();
 ```
 
-### Funzioni disponibili
+### Available functions
 
-| Gruppo | Funzioni |
+| Group | Functions |
 |---|---|
-| Apertura e chiusura | `initgraph`, `closegraph`, `graphresult`, `grapherrormsg` |
-| Colori | `setcolor`, `getcolor`, `setbkcolor`, `getbkcolor`, `setfillstyle` e le 16 costanti da `BLACK` a `WHITE` |
-| Disegno | `line`, `rectangle`, `bar`, `putpixel`, `getpixel`, `cleardevice`, `getmaxx`, `getmaxy` |
-| Testo | `outtextxy`, `textwidth`, `textheight` |
-| Tastiera e console | `getch`, `kbhit`, `clrscr`, `delay` |
-| Aggiunte | `setwindowtitle`, `tc_savebmp` (salva lo schermo in un file BMP) |
+| Opening and closing | `initgraph`, `closegraph`, `graphresult`, `grapherrormsg` |
+| Colours | `setcolor`, `getcolor`, `setbkcolor`, `getbkcolor`, `setfillstyle` and the 16 constants from `BLACK` to `WHITE` |
+| Drawing | `line`, `rectangle`, `bar`, `putpixel`, `getpixel`, `cleardevice`, `getmaxx`, `getmaxy` |
+| Text | `outtextxy`, `textwidth`, `textheight` |
+| Keyboard and console | `getch`, `kbhit`, `clrscr`, `delay` |
+| Additions | `setwindowtitle`, `tc_savebmp` (saves the screen to a BMP file) |
 
-### Come funziona
+### How it works
 
-- **Lo schermo è una bitmap in memoria.** `initgraph` crea un'immagine di 640x480 pixel (640x350 e 640x200 negli altri modi VGA). Tutte le funzioni di disegno scrivono lì, con la tavolozza a 16 colori della VGA e l'origine in alto a sinistra.
-- **La finestra ha un thread suo.** Così resta viva, e si può spostare e ridimensionare, anche mentre il programma è fermo sulla console ad aspettare l'utente.
-- **L'ingrandimento è a fattore intero.** Quando Windows chiede di ridisegnare la finestra, la bitmap viene copiata ingrandita 2, 3, 4 volte, senza sfumature: ogni pixel di Turbo C diventa un quadrato netto. La finestra si apre alla dimensione più grande che sta sullo schermo e tiene conto dei monitor ad alta densità di Windows 10 e 11, che altrimenti la mostrerebbero sfocata.
-- **`getch` ascolta sia la finestra sia la console.** Non importa quale delle due abbia il fuoco quando si preme il tasto. Chiudere la finestra con il mouse equivale a premere `Esc`.
-- **`closegraph` rilascia tutto.** Chiude la finestra, aspetta la fine del suo thread e libera bitmap, font e handle. La grafica si può aprire e chiudere quante volte si vuole.
-- **Il testo** usa il carattere a punti fissi `Terminal` di Windows, senza sfumature, simile a quello del modo testo.
+- **The screen is a bitmap in memory.** `initgraph` creates an image of 640x480 pixels (640x350 and 640x200 in the other VGA modes). All the drawing functions write there, with the 16-colour VGA palette and the origin at the top left.
+- **The window has its own thread.** So it stays alive, and can be moved and resized, even while the program is stopped on the console waiting for the user.
+- **The enlargement is by an integer factor.** When Windows asks to redraw the window, the bitmap is copied enlarged 2, 3, 4 times, with no smoothing: each Turbo C pixel becomes a sharp square. The window opens at the largest size that fits on the screen and takes into account the high-density monitors of Windows 10 and 11, which would otherwise show it blurred.
+- **`getch` listens to both the window and the console.** It does not matter which of the two has the focus when the key is pressed. Closing the window with the mouse is the same as pressing `Esc`.
+- **`closegraph` releases everything.** It closes the window, waits for its thread to end and frees bitmap, font and handles. The graphics can be opened and closed as many times as needed.
+- **The text** uses the Windows fixed-pitch `Terminal` font, with no smoothing, similar to that of text mode.
 
-Differenze rispetto a Turbo C: il parametro con il percorso dei driver di `initgraph` è accettato ma ignorato; `setbkcolor` ha effetto dalla successiva `cleardevice`; `setfillstyle` conosce solo il riempimento pieno e quello vuoto.
+Differences from Turbo C: the `initgraph` parameter with the path of the drivers is accepted but ignored; `setbkcolor` takes effect from the next `cleardevice`; `setfillstyle` knows only the solid fill and the empty one.
 
-### Come viene disegnata la città
+### How the city is drawn
 
-Come nel programma originale, il terreno è l'ultima riga dello schermo e l'asse verticale è capovolto: un'altezza `y` finisce nella riga `479 - y`. Il terreno è grigio scuro, gli edifici grigio chiaro, la skyline gialla.
+As in the original program, the ground is the last row of the screen and the vertical axis is upside down: a height `y` ends up in row `479 - y`. The ground is dark grey, the buildings light grey, the skyline yellow.
 
-La stessa città dell'immagine in cima alla pagina, con gli edifici sotto la skyline (opzione 7, risposte `g` e `s`):
+The same city as in the picture at the top of the page, with the buildings under the skyline (option 7, answers `g` and `s`):
 
-![Gli edifici in grigio e la skyline in giallo](docs/citta_e_skyline.png)
+![The buildings in grey and the skyline in yellow](docs/citta_e_skyline.png)
 
-Se la città sta nello schermo la scala è 1:1. Se è più larga di 639 unità o più alta dello spazio disponibile, `PreparaVista` la rimpicciolisce quanto basta, separatamente in orizzontale e in verticale; la scala usata è scritta in alto. Prima le città grandi uscivano semplicemente dallo schermo. Qui sotto una città di diametro 25000 con circa 400 edifici alti fino a 30000:
+If the city fits on the screen the scale is 1:1. If it is wider than 639 units or taller than the available space, `PreparaVista` shrinks it as much as needed, separately in the horizontal and in the vertical direction; the scale used is written at the top. Before, large cities simply went off the screen. Below, a city of diameter 25000 with about 400 buildings up to 30000 high:
 
-![Una città di diametro 25000 rimpicciolita per stare nello schermo](docs/schermata.png)
+![A city of diameter 25000 shrunk to fit on the screen](docs/schermata.png)
 
-## Gestione della memoria: errori corretti
+## Memory management: errors fixed
 
-| Errore nella versione precedente | Correzione |
+| Error in the previous version | Fix |
 |---|---|
-| Un edificio rifiutato perché troppo grande lasciava il suo nodo allocato per sempre | I dati si controllano prima di allocare |
-| Posizione, base o altezza negative facevano scrivere fuori dall'array delle ordinate | Valori rifiutati; gli indici sono comunque riportati dentro l'array |
-| Una città più grande di 25000, o di dimensione negativa, faceva scrivere fuori dall'array | Dimensione accettata solo tra 1 e 25000 |
-| Chiedere la lunghezza o il disegno della skyline prima di averla calcolata usava un puntatore nullo | Il programma avvisa e torna al menu |
-| Dopo la prima visualizzazione la finestra grafica veniva chiusa e mai riaperta: i disegni successivi usavano una finestra distrutta | La grafica si apre e si chiude a ogni visualizzazione |
-| Altezza massima o base massima uguali a 0 in "Citta Random" davano una divisione per zero; lo stesso con 0 iterazioni nell'esperimento | Valori rifiutati |
-| Il risultato di `malloc` non era mai controllato | Se la memoria finisce l'operazione fallisce con un messaggio e non resta nulla di allocato a metà |
-| Un input non numerico al menu mandava il programma in un ciclo senza fine | L'input è letto a righe e richiesto di nuovo se non è valido |
-| L'eliminazione di un edificio non in testa alla lista non confrontava la base | Si confrontano posizione, base e altezza |
-| Ogni nodo della skyline veniva aggiunto riscorrendo tutta la lista | Si tiene il puntatore alla coda |
-| Con edifici molto alti la lunghezza poteva superare la capienza di un `long` | Altezza limitata a 30000 |
+| A building rejected because it was too large left its node allocated for ever | The data is checked before allocating |
+| A negative position, base or height made the program write outside the array of ordinates | Values rejected; the indexes are brought back inside the array anyway |
+| A city larger than 25000, or of negative size, made the program write outside the array | Size accepted only between 1 and 25000 |
+| Asking for the length or the drawing of the skyline before computing it used a null pointer | The program warns and goes back to the menu |
+| After the first display the graphics window was closed and never reopened: the following drawings used a destroyed window | The graphics are opened and closed at every display |
+| A maximum height or maximum base equal to 0 in "Citta Random" gave a division by zero; the same with 0 iterations in the experiment | Values rejected |
+| The result of `malloc` was never checked | If memory runs out the operation fails with a message and nothing is left half allocated |
+| A non-numeric input at the menu sent the program into an endless loop | The input is read line by line and asked again if it is not valid |
+| Removing a building that was not at the head of the list did not compare the base | Position, base and height are compared |
+| Each node of the skyline was added by going through the whole list again | A pointer to the tail is kept |
+| With very tall buildings the length could exceed the capacity of a `long` | Height limited to 30000 |
 
-## Test
+## Tests
 
 ```
 cmake -S . -B build
@@ -160,25 +165,25 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-| Test | Cosa controlla |
+| Test | What it checks |
 |---|---|
-| `logica` | Inserimento, eliminazione, skyline e lunghezza su casi noti e su città casuali fino a 25000. In Debug fa fallire a turno ogni allocazione e verifica che non resti memoria allocata |
-| `grafica` | Apre davvero la finestra, disegna e rilegge i pixel; simula tasti e chiusura della finestra; apre e chiude la grafica 60 volte verificando che non crescano oggetti GDI, finestre e handle |
-| `programma` | Esegue il programma vero con i comandi di `tests/programma_input.txt` al posto della tastiera, passando per tutte le opzioni del menu |
-| `programma_input_interrotto` | Verifica che il programma esca pulito se l'input finisce a metà di un'operazione |
-| `programma_interrotto_ovunque` | Ripete il test `programma` fermando l'input dopo ogni riga: il programma deve uscire senza errori e senza memoria allocata in ognuno degli 81 punti, anche con la finestra grafica aperta o a metà esperimento |
+| `logica` | Insertion, removal, skyline and length on known cases and on random cities up to 25000. In Debug it makes each allocation fail in turn and verifies that no memory is left allocated |
+| `grafica` | Really opens the window, draws and reads the pixels back; simulates keys and the closing of the window; opens and closes the graphics 60 times, verifying that GDI objects, windows and handles do not grow |
+| `programma` | Runs the real program with the commands of `tests/programma_input.txt` in place of the keyboard, going through all the options of the menu |
+| `programma_input_interrotto` | Verifies that the program exits cleanly if the input ends in the middle of an operation |
+| `programma_interrotto_ovunque` | Repeats the `programma` test stopping the input after each line: the program must exit with no errors and no memory allocated at each of the 81 points, even with the graphics window open or in the middle of an experiment |
 
-Durante i test la finestra grafica compare a schermo più volte, per qualche secondo.
+During the tests the graphics window appears on the screen several times, for a few seconds.
 
-### Quando viene liberata la memoria
+### When memory is freed
 
-- **Uscita con l'opzione 0**: `main` dealloca la skyline e la lista degli edifici.
-- **Fine dell'input** (per esempio quando i comandi arrivano da un file): `Termina` chiude la grafica se è aperta, dealloca le due liste ed esce.
-- **Chiusura della finestra grafica**, con un tasto o con il mouse: `closegraph` rilascia bitmap, font, thread e handle; la città resta in memoria perché si torna al menu.
-- **Nuova città, nuova skyline, nuova iterazione dell'esperimento**: le liste precedenti vengono deallocate prima di crearne di nuove.
-- **Chiusura della console o Ctrl+C**: Windows termina il processo e ne recupera tutta la memoria; in questo caso il codice di deallocazione del programma non viene eseguito.
+- **Exit with option 0**: `main` deallocates the skyline and the list of buildings.
+- **End of input** (for example when the commands come from a file): `Termina` closes the graphics if they are open, deallocates the two lists and exits.
+- **Closing of the graphics window**, with a key or with the mouse: `closegraph` releases bitmap, font, thread and handles; the city stays in memory because the program goes back to the menu.
+- **New city, new skyline, new iteration of the experiment**: the previous lists are deallocated before new ones are created.
+- **Closing of the console or Ctrl+C**: Windows ends the process and takes back all its memory; in this case the deallocation code of the program is not run.
 
-Le compilazioni Debug con Visual Studio elencano alla fine ogni blocco di memoria non liberato, ed è su questo elenco che si basano i test del programma: conviene quindi eseguirli in Debug. Per cercare anche scritture fuori dai blocchi e uso di memoria già liberata si può compilare con AddressSanitizer:
+Debug builds with Visual Studio list at the end every block of memory that was not freed, and the tests of the program rely on this list: so it is best to run them in Debug. To look also for writes outside the blocks and use of memory already freed, compile with AddressSanitizer:
 
 ```
 cmake -S . -B build-asan -DSKYLINE_ASAN=ON
@@ -186,9 +191,11 @@ cmake --build build-asan --config Debug
 ctest --test-dir build-asan -C Debug --output-on-failure
 ```
 
-(da un "Developer Command Prompt" di Visual Studio, che mette nel `PATH` la DLL di AddressSanitizer).
+(from a Visual Studio "Developer Command Prompt", which puts the AddressSanitizer DLL in the `PATH`).
 
-## Traccia originale del progetto
+## Original project assignment
+
+The text below is the original assignment, in Italian as it was handed out; it is not translated.
 
 <details>
 <summary>Testo della consegna (appello del 5 settembre 2003, consegna entro il 23 settembre 2003)</summary>
