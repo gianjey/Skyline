@@ -53,6 +53,10 @@ With a city of diameter 100 and the buildings `10,20,50` and `60,5,80`, the skyl
 
 and its length is 360 units.
 
+The same example on the console, from a real run of the program (the output is cut where the `...` are):
+
+<img src="docs/console_menu.png" alt="Console session: the menu, the list of the two buildings, the skyline as points and its length" width="620">
+
 ## Build and run
 
 You need Windows 10 or 11, [CMake](https://cmake.org/) 3.16 or later and a C compiler. The project was compiled and tested with Visual Studio 2022; the code uses only standard C (C99 in `CMakeLists.txt`) and Win32 APIs. On 29 December 2026 it was also compiled, in Debug, with Visual Studio 2026 (MSVC 14.52) and with MinGW-w64 (gcc 15.2, `cmake -G "MinGW Makefiles"`): no compiler warnings and five tests passed out of five with both. With MinGW the executable is `build\skyline.exe`, and the memory checks of the tests that rely on the Debug library of Visual C++ are not active.
@@ -75,7 +79,7 @@ With Visual Studio you can also open the project folder directly (*File > Open >
 | `src/main.c` | The menu and the reading of data from the keyboard |
 | `tests/` | The automated tests |
 | `CMakeLists.txt` | Build: three static libraries (`skyline_logica`, `tcgraph`, `skyline_vista`), the `skyline` program, two test programs and the five tests |
-| `docs/` | The three images of this page |
+| `docs/` | The five images of this page |
 | `LICENSE` | GNU General Public License, version 3 |
 
 ### How the skyline is computed
@@ -174,6 +178,10 @@ ctest --test-dir build -C Debug --output-on-failure
 | `programma_interrotto_ovunque` | Repeats the `programma` test stopping the input after each line: the program must exit with no errors and no memory allocated at each of the 81 points, even with the graphics window open or in the middle of an experiment |
 
 During the tests the graphics window appears on the screen several times, for a few seconds.
+
+The run of 30 December 2026 on the MinGW build (gcc 15.2), five tests passed out of five:
+
+<img src="docs/ctest.png" alt="Output of ctest: 5 tests passed out of 5" width="560">
 
 ### When memory is freed
 

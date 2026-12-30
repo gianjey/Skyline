@@ -53,6 +53,10 @@ Con una città di diametro 100 e gli edifici `10,20,50` e `60,5,80`, la skyline 
 
 e la sua lunghezza è 360 unità.
 
+Lo stesso esempio sulla console, da un'esecuzione reale del programma (l'output è tagliato dove ci sono i `...`):
+
+<img src="docs/console_menu.png" alt="Sessione sulla console: il menu, l'elenco dei due edifici, la skyline per punti e la sua lunghezza" width="620">
+
 ## Compilare ed eseguire
 
 Servono Windows 10 o 11, [CMake](https://cmake.org/) 3.16 o successivo e un compilatore C. Il progetto è stato compilato e provato con Visual Studio 2022; il codice usa solo C standard (C99 in `CMakeLists.txt`) e API Win32. Il 29 dicembre 2026 è stato compilato, in Debug, anche con Visual Studio 2026 (MSVC 14.52) e con MinGW-w64 (gcc 15.2, `cmake -G "MinGW Makefiles"`): nessun avviso del compilatore e cinque test superati su cinque con entrambi. Con MinGW l'eseguibile è `build\skyline.exe` e i controlli sulla memoria dei test che si basano sulla libreria Debug di Visual C++ non sono attivi.
@@ -75,7 +79,7 @@ Con Visual Studio si può anche aprire direttamente la cartella del progetto (*F
 | `src/main.c` | Il menu e la lettura dei dati da tastiera |
 | `tests/` | I test automatici |
 | `CMakeLists.txt` | Compilazione: tre librerie statiche (`skyline_logica`, `tcgraph`, `skyline_vista`), il programma `skyline`, due programmi di test e i cinque test |
-| `docs/` | Le tre immagini di questa pagina |
+| `docs/` | Le cinque immagini di questa pagina |
 | `LICENSE` | GNU General Public License, versione 3 |
 
 ### Come si calcola la skyline
@@ -174,6 +178,10 @@ ctest --test-dir build -C Debug --output-on-failure
 | `programma_interrotto_ovunque` | Ripete il test `programma` fermando l'input dopo ogni riga: il programma deve uscire senza errori e senza memoria allocata in ognuno degli 81 punti, anche con la finestra grafica aperta o a metà esperimento |
 
 Durante i test la finestra grafica compare a schermo più volte, per qualche secondo.
+
+L'esecuzione del 30 dicembre 2026 sulla build MinGW (gcc 15.2), cinque test superati su cinque:
+
+<img src="docs/ctest.png" alt="Output di ctest: 5 test superati su 5" width="560">
 
 ### Quando viene liberata la memoria
 
